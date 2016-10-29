@@ -28,9 +28,9 @@ Boot on the [Ubuntu Live CD](https://www.ubuntu.com/download/desktop) to install
 
 ## Install grub-crypto-deluks from the Fake OS
 
-> Until the eventual day where DeLUKS is merged into mainstream GRUB, you can't deny that your bootloader is grub-crypto-deluks and that you installed it. The same goes for all bootloaders, including grub-crypto, veracrypt, etc. There is currently no mainstream bootloader with deniable encryption support. So install grub-crypto-deluks from the fake OS.*
+> Until the eventual day where DeLUKS is merged into mainstream GRUB, you can't deny that your bootloader is grub-crypto-deluks and that you installed it. The same goes for all bootloaders, including grub-crypto, veracrypt, etc. There is currently no mainstream bootloader with deniable encryption support. So install grub-crypto-deluks from the fake OS.
 >
-> Alternatively, you can install grub-crypto-deluks from the Ubuntu Live CD, onto an USB key. But how suspicious is it to have an USB key with a deniable bootloader?*
+> Alternatively, you can install grub-crypto-deluks from the Ubuntu Live CD, onto an USB key. But how suspicious is it to have an USB key with a deniable bootloader?
 
 Boot on the fake OS:
   - Install [`grub-crypto-deluks`](https://github.com/kriswebdev/grub-crypto-deluks): Follow **[`grub-crypto-deluks:README#install`](https://github.com/kriswebdev/grub-crypto-deluks#install)**
@@ -41,10 +41,10 @@ Boot on the fake OS:
 
 Reboot on the Ubuntu Live CD:
   - Select to Try Ubuntu.
-  - Install `cryptsetup-deluks`: Follow **[`cryptsetup-deluks:README#install`](https://github.com/kriswebdev/cryptsetup-deluks#install)**
-    - Wipe the drive that will host the real OS (")
-    - Create the DeLUKS volume on this drive (")
-    - Open the DeLUKS volume (")
+  - Install `cryptsetup-deluks` on the Live environment: Follow **[`cryptsetup-deluks:README#install`](https://github.com/kriswebdev/cryptsetup-deluks#install)**
+    - Wipe the drive that will host the real OS
+    - Create the DeLUKS volume on this drive
+    - Open the DeLUKS volume
   - Launch Ubuntu installer to install the real OS:
     - Installation type: `Something else`
       - Select the DeLUKS device `/dev/mapper/deluks_vol`
@@ -60,9 +60,10 @@ Reboot on the Ubuntu Live CD:
 
 Start a root terminal, still from the Live CD.
 
+    sudo su
+
 Adjust the 3 following variables based on your setup:
 
-    sudo su
     partprobe 2>/dev/null
     blkid; lsblk -o NAME,FSTYPE,SERIAl,SIZE,LABEL,MOUNTPOINT
 
@@ -75,7 +76,7 @@ Mount the real OS filesystem:
     mkdir -p /mnt/ubuntu
     mount /dev/mapper/"$DELUKS_ROOT_PARTITION" /mnt/ubuntu
 
-Dump the DeLUKS master keyfile on the real OS root folder:
+Dump the DeLUKS master keyfile on the real OS `/root` folder:
 
 > Why dumping?
 >   - The real OS initramfs needs to be aware of the keyfile to decrypt the drive.
@@ -94,11 +95,11 @@ Dump the DeLUKS master keyfile on the real OS root folder:
 
 Copy cryptsetup-deluks initramfs hook and boot scripts:
     
-    cp cryptsetup-deluks/cryptroot-hook /mnt/ubuntu/etc/initramfs-tools/hooks
+    cp cryptsetup-deluks/scripts/cryptroot-hook /mnt/ubuntu/etc/initramfs-tools/hooks
     chmod 700 /mnt/ubuntu/etc/initramfs-tools/hooks/cryptroot-hook
     chmod -R go-rwx /etc/initramfs-tools/hooks
 
-    cp cryptsetup-deluks/cryptroot-boot /mnt/ubuntu/etc/initramfs-tools/scripts/local-top
+    cp cryptsetup-deluks/scripts/cryptroot-boot /mnt/ubuntu/etc/initramfs-tools/scripts/local-top
     chmod 700 /mnt/ubuntu/etc/initramfs-tools/scripts/local-top/cryptroot-boot
     chmod -R go-rwx /etc/initramfs-tools/scripts
 
