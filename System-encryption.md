@@ -91,7 +91,7 @@ Dump the DeLUKS master keyfile on the real OS `/root` folder:
     rm -f /mnt/ubuntu/root/crypto_keyfile.bin
     cryptsetup deluksDump "$ENCRYPTED_DEVICE_BY_NAME" --dump-master-key-file="/mnt/ubuntu/root/crypto_keyfile.bin"
 
-> To reference the real OS root drive, [`crypttab`](http://manpages.ubuntu.com/manpages/xenial/en/man5/crypttab.5.html) can't be used, as it doesn't support DeLUKS (`cryptsetup --type=deluks`) nor plain-mode with a device size (`cryptsetup --size`). Instead, use the provided [initramfs hook and boot scripts](http://manpages.ubuntu.com/manpages/xenial/man8/initramfs-tools.8.html) to decrypt the drive and mount the root file system.
+> To reference the real OS root drive, [`crypttab`](http://manpages.ubuntu.com/manpages/xenial/en/man5/crypttab.5.html) can't be used, as it doesn't support DeLUKS (`cryptsetup --type=deluks`) nor plain-mode with a device size (`cryptsetup --size`). Instead, use the provided initramfs hook and boot scripts [(?)](http://manpages.ubuntu.com/manpages/xenial/man8/initramfs-tools.8.html#contenttoc3) to decrypt the drive and mount the root file system.
 
 Copy cryptsetup-deluks initramfs hook and boot scripts:
     
