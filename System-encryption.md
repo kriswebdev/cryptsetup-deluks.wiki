@@ -96,7 +96,7 @@ Dump the DeLUKS master keyfile on the real OS `/root` folder:
 
 > To reference the real OS root drive, [`crypttab`](http://manpages.ubuntu.com/manpages/xenial/en/man5/crypttab.5.html) can't be used, as it doesn't support DeLUKS (`cryptsetup --type=deluks`) nor plain-mode with a device size (`cryptsetup --size`). Instead, use the provided initramfs hook and boot scripts [(?)](http://manpages.ubuntu.com/manpages/xenial/man8/initramfs-tools.8.html#contenttoc3) to decrypt the drive and mount the root file system.
 
-Copy cryptsetup-deluks initramfs hook and boot scripts:
+Copy `cryptsetup-deluks` initramfs `cryptroot` hook and boot scripts:
     
     cp cryptsetup-deluks/scripts/cryptroot-hook /mnt/ubuntu/etc/initramfs-tools/hooks
     chmod 700 /mnt/ubuntu/etc/initramfs-tools/hooks/cryptroot-hook
@@ -106,7 +106,7 @@ Copy cryptsetup-deluks initramfs hook and boot scripts:
     chmod 700 /mnt/ubuntu/etc/initramfs-tools/scripts/local-top/cryptroot-boot
     chmod -R go-rwx /etc/initramfs-tools/scripts
 
-Auto-configure cryptroot:
+Auto-configure `cryptroot` boot script:
 
     sed -i -e "0,/^ENCRYPTED_DEVICE/s/\(^ENCRYPTED_DEVICE=\).*/\1\"${ENCRYPTED_DEVICE_BY_NAME//\//\\/}\"/" \
       -e "0,/^DELUKS_VOLUME/s/\(^DELUKS_VOLUME=\).*/\1\"${DELUKS_VOLUME//\//\\/}\"/" \
@@ -114,9 +114,9 @@ Auto-configure cryptroot:
       /mnt/ubuntu/etc/initramfs-tools/scripts/local-top/cryptroot-boot
     echo -e "\e[44mThis is your cryptroot-boot config, edit if inexact:""\e[0m"; grep "^ENCRYPTED_DEVICE" /mnt/ubuntu/etc/initramfs-tools/scripts/local-top/cryptroot-boot -A2 --color=NEVER
 
-Copy cryptsetup-deluks source to the real OS:
+Copy `cryptsetup-deluks` source to the real OS:
 
-    rm -f /mnt/ubuntu/root cryptsetup-deluks
+    rm -rf /mnt/ubuntu/root/cryptsetup-deluks
     cp -r cryptsetup-deluks /mnt/ubuntu/root
 
 Chroot into the real OS:
