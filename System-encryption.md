@@ -94,9 +94,9 @@ Dump the DeLUKS master keyfile on the real OS `/root` folder:
     rm -f /mnt/ubuntu/root/crypto_keyfile.bin
     cryptsetup deluksDump "$ENCRYPTED_DEVICE_BY_NAME" --dump-master-key-file="/mnt/ubuntu/root/crypto_keyfile.bin"
 
-> To reference the real OS root drive, [`crypttab`](http://manpages.ubuntu.com/manpages/xenial/en/man5/crypttab.5.html) can't be used, as it doesn't support DeLUKS (`cryptsetup --type=deluks`) nor plain-mode with a device size (`cryptsetup --size`). Instead, use the provided initramfs hook and boot scripts [(?)](http://manpages.ubuntu.com/manpages/xenial/man8/initramfs-tools.8.html#contenttoc3) to decrypt the drive and mount the root file system.
-
 Copy `cryptsetup-deluks` initramfs `cryptroot` hook and boot scripts:
+
+> To reference the real OS root drive, [`crypttab`](http://manpages.ubuntu.com/manpages/xenial/en/man5/crypttab.5.html) can't be used, as it doesn't support DeLUKS (`cryptsetup --type=deluks`) nor plain-mode with a device size (`cryptsetup --size`). Instead, use the provided initramfs hook and boot scripts [(?)](http://manpages.ubuntu.com/manpages/xenial/man8/initramfs-tools.8.html#contenttoc3) to decrypt the drive and mount the root file system.
     
     cp cryptsetup-deluks/scripts/cryptroot-hook /mnt/ubuntu/etc/initramfs-tools/hooks
     chmod 700 /mnt/ubuntu/etc/initramfs-tools/hooks/cryptroot-hook
@@ -107,6 +107,8 @@ Copy `cryptsetup-deluks` initramfs `cryptroot` hook and boot scripts:
     chmod -R go-rwx /etc/initramfs-tools/scripts
 
 Auto-configure `cryptroot` boot script:
+
+> Avoid changing the `cryptroot` `ENCRYPTED_DEVICE` to something else than `/dev/sdX`. You can't reference the DeLUKS drive by UUID or label as these information are encrypted. You should not reference the drive by ID (Serial Number, `/dev/disk-by-id/`) unless you know the prefix initramfs appends to the path.
 
     sed -i -e "0,/^ENCRYPTED_DEVICE/s/\(^ENCRYPTED_DEVICE=\).*/\1\"${ENCRYPTED_DEVICE_BY_NAME//\//\\/}\"/" \
       -e "0,/^DELUKS_VOLUME/s/\(^DELUKS_VOLUME=\).*/\1\"${DELUKS_VOLUME//\//\\/}\"/" \
