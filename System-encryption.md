@@ -55,8 +55,11 @@ Reboot on the Ubuntu Live CD:
       - Modify other swap partitions to not use them (including the fake OS swap)
       - Install but don't reboot: Press **`Continue to test`**
 
-## Make the real OS bootable
+![Ubuntu install disks](https://raw.githubusercontent.com/kriswebdev/grub-crypto-deluks/gh-pages/assets/ubuntu_install_disks_small.png)
 
+> Screenshot details: `/dev/sda` contains the fake OS, `/dev/sdb` contains the encrypted DeLUKS volume and `/dev/mapper/deluks_vol` is the decrypted DeLUKS view. `/dev/mapper/deluks_vol` is partitioned and contains the real OS bootloader, swap and root filesystem. `linux-swap` instead of just `swap` shows the fake OS swap will not be used.
+
+## Make the real OS bootable
 
 Start a root terminal, still from the Live CD.
 
