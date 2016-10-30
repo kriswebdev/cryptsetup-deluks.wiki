@@ -24,7 +24,7 @@ Boot on the [Ubuntu Live CD](https://www.ubuntu.com/download/desktop) to install
   - Install the fake OS unencrypted somewhere on a drive.
     - Of course, you need a drive with a partition table to make it bootable.
     - You can limit the disk space used by the swap and system.
-    - Choose to install the boot loader wherever you want, but not where the encrypted system will be.
+    - Choose to install the boot loader wherever you want (but, of course, not on a fully encrypted drive).
 
 ## Install grub-crypto-deluks from the Fake OS
 
