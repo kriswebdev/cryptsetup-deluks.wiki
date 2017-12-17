@@ -10,9 +10,15 @@ One drawback of deniable encryption when using SSD disks, whatever the software,
 > - Yourself and your resistance to [`rubber-hose cryptanalysis`](https://en.wikipedia.org/wiki/Rubber-hose_cryptanalysis). See: [Technology that can survive a “Rubber-Hose attack”](http://security.stackexchange.com/questions/83026/technology-that-can-survive-a-rubber-hose-attack).
 > - Adversaries that consider that any random data is indeed encrypted. See: [In The UK, You Will Go To Jail Not Just For Encryption, But For Astronomical Noise, Too](http://falkvinge.net/2012/07/12/in-the-uk-you-will-go-to-jail-not-just-for-encryption-but-for-astronomical-noise-too). That's one reason why the term **`plausibly`** deniable encryption is often used.
 
-**Current limitation:**
+**Current limitations:**
 
-At this time, the DeLUKS encrypted volume must be a full disk or an existing partition. It can't be located on unallocated disk space of a partitioned drive. If you choose full disk encryption, you need a second physical disk to host the fake OS.
+At this time, the DeLUKS encrypted volume must be a full disk or an existing partition. It can't be located on unallocated disk space of a partitioned drive (grub-crypto-deluks supports it but cryptsetup-deluks not yet).
+
+If you choose full disk encryption:
+- If you want a fake OS (recommended), you need a second physical disk to host the fake OS.
+- You need another drive or USB key to store the bootloader.
+
+If you choose to use a partitioned drive, there is no particular limitation.
 
 # Install: DeLUKS system encryption setup
 
