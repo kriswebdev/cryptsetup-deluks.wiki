@@ -15,7 +15,7 @@ One drawback of deniable encryption when using SSD disks, whatever the software,
 At this time, the DeLUKS encrypted volume must be a full disk or an existing partition. It can't be located on unallocated disk space of a partitioned drive (grub-crypto-deluks supports it but cryptsetup-deluks not yet).
 
 If you choose full disk encryption:
-- If you want a fake OS (recommended), you need a second physical disk to host the fake OS.
+- If you want a fake OS (recommended), you need a second physical disk or partition to host the fake OS.
 - You need another drive or USB key to store the bootloader.
 
 If you choose to use a partitioned drive, there is no particular limitation.
