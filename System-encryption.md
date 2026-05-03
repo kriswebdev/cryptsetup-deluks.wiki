@@ -1,3 +1,7 @@
+# Discontinuation notice
+
+Works on **Ubuntu 16.04** and **18.10**. Not supported on Ubuntu 19+.
+
 # Introduction
 
 This is a guide to setup a (plausibly) **deniable**, **fully encrypted** and **bootable** Linux **system**. It uses [`cryptsetup-deluks`](https://github.com/kriswebdev/cryptsetup-deluks) for the operating system and [`grub-crypto-deluks`](https://github.com/kriswebdev/grub-crypto-deluks) for the bootloader. It's written for and tested on **Ubuntu 16** (Xenial Xerus).
@@ -32,6 +36,7 @@ Boot on the [Ubuntu Live CD](https://www.ubuntu.com/download/desktop) to install
     - You can limit the disk space used by the swap and system.
     - Choose to install the boot loader wherever you want (but, of course, not on a fully encrypted drive).
 
+
 ## Install grub-crypto-deluks from the Fake OS
 
 > Until the eventual day when DeLUKS is merged into mainstream GRUB, you can't deny that your bootloader is grub-crypto-deluks and that you installed it. The same goes for all bootloaders, including grub-crypto, veracrypt, etc. There is currently no mainstream bootloader with deniable encryption support. So install grub-crypto-deluks from the fake OS.
@@ -47,7 +52,7 @@ Boot on the fake OS:
 
 Reboot on the Ubuntu Live CD:
   - Select to Try Ubuntu.
-  - Install `cryptsetup-deluks` on the Live environment: Follow **[`cryptsetup-deluks:README#install`](https://github.com/kriswebdev/cryptsetup-deluks#install)**
+  - Install `cryptsetup-deluks` on the Live environment (see next chapter)
     - Wipe the drive that will host the real OS
     - Create the DeLUKS volume on this drive
     - Open the DeLUKS volume
@@ -64,6 +69,25 @@ Reboot on the Ubuntu Live CD:
 ![Ubuntu install disks](https://raw.githubusercontent.com/kriswebdev/grub-crypto-deluks/gh-pages/assets/ubuntu_install_disks_small.png)
 
 > Screenshot details: `/dev/sda` contains the fake OS, `/dev/sdb` contains the encrypted DeLUKS volume and `/dev/mapper/deluks_vol` is the decrypted DeLUKS view. `/dev/mapper/deluks_vol` is partitioned and contains the real OS bootloader, swap and root filesystem. `linux-swap` instead of just `swap` shows the fake OS swap will not be used.
+
+## Install : cryptsetup-deluks
+---
+
+Works on **Ubuntu 16.04** and **18.10**. Not supported on Ubuntu 19+.
+
+Replace `libgcrypt11-dev` by `libgcrypt20-dev` in the following command if you get an non-existing package error.
+
+    if ! grep "universe" "/etc/apt/sources.list" &>/dev/null; then echo -e "\e[43mEnable universe repository, through software-properties-gtk""\e[0m"; software-properties-gtk &>/dev/null ; else echo "OK"; fi
+    sudo apt-get install git libgcrypt11-dev libdevmapper-dev libpopt-dev uuid-dev libtool automake autopoint debhelper xsltproc docbook-xsl dpkg-dev lvm2
+    git clone --depth=1 https://github.com/kriswebdev/cryptsetup-deluks.git
+    cd cryptsetup-deluks
+    CRYPTLIBDIR=`dirname $(find /lib -name libcryptsetup.so)`
+    # Must not be empty:
+    echo $CRYPTLIBDIR
+    sudo apt-mark hold *cryptsetup*
+    ./autogen.sh --prefix=/usr --sbindir=/sbin --libdir="$CRYPTLIBDIR"
+    make
+    sudo make install
 
 ## Make the real OS bootable
 
